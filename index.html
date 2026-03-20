@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tamagotchi Web App</title>
+    <link rel="stylesheet" href="./src/style.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <main class="device-container" id="device">
+        <!-- Top LED status -->
+        <div class="led-container">
+            <div id="status-led" class="led-indicator"></div>
+        </div>
+
+        <!-- Main Screen -->
+        <div class="screen-bezel">
+            <div class="screen" id="screen">
+                <!-- Status Overlay (Days & Score) -->
+                <div class="header-stats">
+                    <span id="ui-day">Día 0</span>
+                    <span id="ui-score">Score: 0</span>
+                </div>
+
+                <!-- Scene / Character -->
+                <div class="scene">
+                    <div id="reaction-bubble" class="reaction-bubble hidden">
+                        <span id="reaction-emoji">😋</span>
+                    </div>
+                    <div id="character" class="character egg">
+                        <!-- Pure CSS character parts -->
+                        <div class="body-part base">
+                            <div class="face">
+                                <div class="eye left"></div>
+                                <div class="eye right"></div>
+                                <div class="mouth"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Death Overlay -->
+                <div id="death-overlay" class="overlay hidden">
+                    <div class="game-over-card">
+                        <h2>GAME OVER</h2>
+                        <p>Días vividos: <span id="final-days">0</span></p>
+                        <p>Puntuación Final: <span id="final-score">0</span></p>
+                        <button id="btn-restart" class="action-btn primary">Reiniciar Vida</button>
+                    </div>
+                    <div class="scores-list">
+                        <h3>Top Records</h3>
+                        <ul id="highscores"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Needs Bars -->
+        <div class="stats-panel">
+            <div class="stat-row">
+                <span class="stat-icon">🍖</span>
+                <div class="progress-bar"><div id="bar-hunger" class="progress-fill low" style="width: 0%;"></div></div>
+            </div>
+            <div class="stat-row">
+                <span class="stat-icon">🚿</span>
+                <div class="progress-bar"><div id="bar-dirt" class="progress-fill low" style="width: 0%;"></div></div>
+            </div>
+            <div class="stat-row">
+                <span class="stat-icon">🎮</span>
+                <div class="progress-bar"><div id="bar-happy" class="progress-fill high" style="width: 100%;"></div></div>
+            </div>
+            <div class="stat-row">
+                <span class="stat-icon">❤️</span>
+                <div class="progress-bar"><div id="bar-health" class="progress-fill high" style="width: 100%;"></div></div>
+            </div>
+        </div>
+
+        <!-- Action Controls -->
+        <div class="controls">
+            <button id="btn-feed" class="control-btn" aria-label="Alimentar" disabled>
+                <span class="btn-icon">🍖</span>
+                <span class="btn-label">Alimentar</span>
+            </button>
+            <button id="btn-clean" class="control-btn" aria-label="Limpiar" disabled>
+                <span class="btn-icon">🚿</span>
+                <span class="btn-label">Limpiar</span>
+            </button>
+            <button id="btn-play" class="control-btn" aria-label="Jugar" disabled>
+                <span class="btn-icon">🎮</span>
+                <span class="btn-label">Jugar</span>
+            </button>
+            <button id="btn-med" class="control-btn" aria-label="Medicina" disabled>
+                <span class="btn-icon">💊</span>
+                <span class="btn-label">Curar</span>
+            </button>
+            <button id="btn-lights" class="control-btn" aria-label="Luces">
+                <span class="btn-icon">💡</span>
+                <span class="btn-label">Luces</span>
+            </button>
+        </div>
+    </main>
+
+    <script type="module" src="./src/main.js"></script>
+</body>
+</html>
